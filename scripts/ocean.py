@@ -89,52 +89,52 @@ DARK_PERIODS = {
 # Ethereal watercolor-light palettes that melt softly into #ffffff for GitHub Light Mode
 LIGHT_PERIODS = {
     "dawn": {
-        "bg": "#ffffff", "sky0": "#ffffff", "sky1": "#f7f1f5", "sky2": "#eedde3", "sky3": "#f5dcc8",
-        "horizonGlow": "#ffffff", "orb": "#fffaf0", "orbGlow": "#ffd9b3",
+        "bg": "#ffffff", "sky0": "#5c6d9c", "sky1": "#8e7c9e", "sky2": "#d4978e", "sky3": "#f2bfa0",
+        "horizonGlow": "#ffe3c4", "orb": "#fff7e0", "orbGlow": "#ffbe85",
         "orbX": 585, "orbY": 152, "orbR": 17, "isNight": False,
-        "waterMid": "#d4c8d9", "waterDeep": "#ebe5ed", "waterAbyss": "#ffffff",
-        "bottleSil": "#7c728a", "bottleEdge": "#ffffff", "corkTint": "#947c6d",
-        "starsOp": 0.0, "hazeOp": 0.35,
+        "waterMid": "#66789c", "waterDeep": "#3e5173", "waterAbyss": "#273754",
+        "bottleSil": "#2d3c59", "bottleEdge": "#fff1e0", "corkTint": "#755a4c",
+        "starsOp": 0.0, "hazeOp": 0.42,
     },
     "morning": {
-        "bg": "#ffffff", "sky0": "#ffffff", "sky1": "#edf5fc", "sky2": "#d2e6f7", "sky3": "#b8d7f0",
-        "horizonGlow": "#ffffff", "orb": "#fffdf5", "orbGlow": "#ffe7b8",
+        "bg": "#ffffff", "sky0": "#3b7ec2", "sky1": "#66a6de", "sky2": "#9ccbed", "sky3": "#cce6f7",
+        "horizonGlow": "#eef8ff", "orb": "#fffdf2", "orbGlow": "#ffe29e",
         "orbX": 585, "orbY": 112, "orbR": 18, "isNight": False,
-        "waterMid": "#a8cde8", "waterDeep": "#d6e9f7", "waterAbyss": "#ffffff",
-        "bottleSil": "#6d9cc2", "bottleEdge": "#ffffff", "corkTint": "#8f7868",
-        "starsOp": 0.0, "hazeOp": 0.32,
-    },
-    "afternoon": {
-        "bg": "#ffffff", "sky0": "#ffffff", "sky1": "#f0f7fc", "sky2": "#d8eaf7", "sky3": "#c4dff2",
-        "horizonGlow": "#ffffff", "orb": "#ffffff", "orbGlow": "#fff0c4",
-        "orbX": 555, "orbY": 96, "orbR": 16, "isNight": False,
-        "waterMid": "#b0d1e8", "waterDeep": "#deedf7", "waterAbyss": "#ffffff",
-        "bottleSil": "#6b94b5", "bottleEdge": "#ffffff", "corkTint": "#8f7a6c",
-        "starsOp": 0.0, "hazeOp": 0.30,
-    },
-    "dusk": {
-        "bg": "#ffffff", "sky0": "#ffffff", "sky1": "#f5eef2", "sky2": "#edd4d8", "sky3": "#f5c8ae",
-        "horizonGlow": "#fff7f0", "orb": "#fff8e6", "orbGlow": "#ffba94",
-        "orbX": 575, "orbY": 156, "orbR": 18, "isNight": False,
-        "waterMid": "#d4b4bf", "waterDeep": "#efe1e6", "waterAbyss": "#ffffff",
-        "bottleSil": "#856a78", "bottleEdge": "#fff5ed", "corkTint": "#8f6f62",
+        "waterMid": "#3a7cb5", "waterDeep": "#215585", "waterAbyss": "#163b61",
+        "bottleSil": "#1d456b", "bottleEdge": "#f2faff", "corkTint": "#7a6152",
         "starsOp": 0.0, "hazeOp": 0.36,
     },
-    "blue_hour": {
-        "bg": "#ffffff", "sky0": "#ffffff", "sky1": "#e8eff8", "sky2": "#c6d8ee", "sky3": "#a6c1e3",
-        "horizonGlow": "#f2f7fc", "orb": "#fffef2", "orbGlow": "#c4dbff",
-        "orbX": 585, "orbY": 116, "orbR": 16, "isNight": True,
-        "waterMid": "#9cb9db", "waterDeep": "#d4e3f2", "waterAbyss": "#ffffff",
-        "bottleSil": "#5f81a8", "bottleEdge": "#ffffff", "corkTint": "#7d726e",
+    "afternoon": {
+        "bg": "#ffffff", "sky0": "#2f74b8", "sky1": "#589cd6", "sky2": "#8fc2e8", "sky3": "#c4e2f5",
+        "horizonGlow": "#ebf6ff", "orb": "#ffffff", "orbGlow": "#ffe8ad",
+        "orbX": 555, "orbY": 96, "orbR": 16, "isNight": False,
+        "waterMid": "#3170a8", "waterDeep": "#1d4d7a", "waterAbyss": "#133557",
+        "bottleSil": "#1a4166", "bottleEdge": "#f0f9ff", "corkTint": "#786254",
         "starsOp": 0.0, "hazeOp": 0.34,
     },
+    "dusk": {
+        "bg": "#ffffff", "sky0": "#463666", "sky1": "#874e6c", "sky2": "#cc7066", "sky3": "#f0a675",
+        "horizonGlow": "#ffd8b8", "orb": "#fff2cc", "orbGlow": "#ff9e70",
+        "orbX": 575, "orbY": 156, "orbR": 18, "isNight": False,
+        "waterMid": "#66496b", "waterDeep": "#3d2c4f", "waterAbyss": "#261b36",
+        "bottleSil": "#332242", "bottleEdge": "#ffe5d1", "corkTint": "#735347",
+        "starsOp": 0.0, "hazeOp": 0.44,
+    },
+    "blue_hour": {
+        "bg": "#ffffff", "sky0": "#1b335e", "sky1": "#2d4f87", "sky2": "#4e74ad", "sky3": "#7fa1cf",
+        "horizonGlow": "#c4dcf7", "orb": "#fffef0", "orbGlow": "#a8ccff",
+        "orbX": 585, "orbY": 116, "orbR": 16, "isNight": True,
+        "waterMid": "#284b7d", "waterDeep": "#193259", "waterAbyss": "#10213d",
+        "bottleSil": "#152a4a", "bottleEdge": "#dcecff", "corkTint": "#5e5452",
+        "starsOp": 0.28, "hazeOp": 0.40,
+    },
     "night": {
-        "bg": "#ffffff", "sky0": "#ffffff", "sky1": "#e6edf7", "sky2": "#c2d4eb", "sky3": "#9db8db",
-        "horizonGlow": "#eef4fc", "orb": "#fffef2", "orbGlow": "#bad4fa",
+        "bg": "#ffffff", "sky0": "#0e1d38", "sky1": "#183059", "sky2": "#284c80", "sky3": "#406ca3",
+        "horizonGlow": "#a6cbf5", "orb": "#fcf8e3", "orbGlow": "#94beff",
         "orbX": 585, "orbY": 108, "orbR": 17, "isNight": True,
-        "waterMid": "#92b0d4", "waterDeep": "#d1e0f0", "waterAbyss": "#ffffff",
-        "bottleSil": "#547499", "bottleEdge": "#ffffff", "corkTint": "#786d6a",
-        "starsOp": 0.0, "hazeOp": 0.34,
+        "waterMid": "#1a3863", "waterDeep": "#102442", "waterAbyss": "#0a172b",
+        "bottleSil": "#122745", "bottleEdge": "#cce3ff", "corkTint": "#574e4c",
+        "starsOp": 0.55, "hazeOp": 0.42,
     },
 }
 
@@ -232,7 +232,7 @@ def build_feathered_svg(period_key: str, weather: str, now: dt.datetime, dark_mo
     orb_op = 0.95
     glow_op = 1.0
     stars_op = p["starsOp"]
-    mist_op = 0.16 if dark_mode else 0.62
+    mist_op = 0.16 if dark_mode else 0.34
     bottle_op = 0.82 if dark_mode else 0.72
     scale_lo, scale_hi, ripple_dur = 13, 21, 16
     sky_extra = ""
@@ -283,22 +283,22 @@ def build_feathered_svg(period_key: str, weather: str, now: dt.datetime, dark_mo
       </ellipse>'''
 
     orb_svg = render_orb(p, phase, orb_op, prefix)
-    water_op0 = 0.12 if dark_mode else 0.28
-    water_op1 = 0.62 if dark_mode else 0.58
-    water_op2 = 0.94 if dark_mode else 0.88
+    water_op0 = 0.12 if dark_mode else 0.16
+    water_op1 = 0.62 if dark_mode else 0.48
+    water_op2 = 0.94 if dark_mode else 0.82
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420">
   <defs>
     <linearGradient id="{prefix}FadeX" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#000" />
-      <stop offset="10%" stop-color="#fff" />
-      <stop offset="90%" stop-color="#fff" />
+      <stop offset="6%" stop-color="#fff" />
+      <stop offset="94%" stop-color="#fff" />
       <stop offset="100%" stop-color="#000" />
     </linearGradient>
     <linearGradient id="{prefix}FadeY" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#000" />
-      <stop offset="14%" stop-color="#fff" />
-      <stop offset="84%" stop-color="#fff" />
+      <stop offset="8%" stop-color="#fff" />
+      <stop offset="91%" stop-color="#fff" />
       <stop offset="100%" stop-color="#000" />
     </linearGradient>
     <mask id="{prefix}EdgeFeather">
