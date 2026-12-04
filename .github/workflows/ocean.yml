@@ -1,0 +1,109 @@
+name: Drift Ocean
+
+on:
+  schedule:
+    # 每 2 小时自动刷新海面时段、真实月相与自然天气演替
+    - cron: '15 */2 * * *'
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      period:
+        description: '可选：强制指定时段（留空则按北京时间自动选择）'
+        required: false
+        type: choice
+        options:
+          - ''
+          - dawn
+          - morning
+          - afternoon
+          - dusk
+          - blue_hour
+          - night
+      weather:
+        description: '可选：强制指定天气（留空则自然演替）'
+        required: false
+        type: choice
+        options:
+          - ''
+          - clear
+          - mist
+          - overcast
+          - drizzle
+          - storm
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: drift-ocean-state
+  cancel-in-progress: false
+
+jobs:
+  update-ocean:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run ocean script (issue mode)
+        if: github.event_name == 'issues'
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: python3 scripts/ocean.py --mode issue
+
+      - name: Run ocean script (schedule / manual)
+        if: github.event_name != 'issues'
+        run: |
+          ARGS="--mode render"
+          if [ -n "${{ inputs.period }}" ]; then
+            ARGS="$ARGS --period ${{ inputs.period }}"
+          fi
+          if [ -n "${{ inputs.weather }}" ]; then
+            ARGS="$ARGS --weather ${{ inputs.weather }}"
+          fi
+          python3 scripts/ocean.py $ARGS
+
+      - name: Commit updated ocean state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/ocean.svg BOTTLE.md ocean.json
+          if ! git diff --cached --quiet; then
+            git commit -m "ocean: update surface"
+            git push
+          fi
+
+      - name: Erase and delete processed issue for strict anonymity
+        if: github.event_name == 'issues'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            // First wipe content in case deletion is restricted
+            try {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                title: 'archived',
+                body: '',
+                state: 'closed'
+              });
+            } catch (e) {
+              core.warning('Failed to wipe issue before deletion: ' + e.message);
+            }
+            // Permanently delete the issue via GraphQL so Closed Issues stays empty
+            try {
+              await github.graphql(`
+                mutation($id: ID!) {
+                  deleteIssue(input: { issueId: $id }) {
+                    clientMutationId
+                  }
+                }
+              `, { id: issue.node_id });
+            } catch (e) {
+              core.warning('deleteIssue not permitted with default token; issue was wiped and closed instead: ' + e.message);
+            }
