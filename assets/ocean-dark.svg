@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420">
+  <defs>
+    <linearGradient id="dFadeX" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000" />
+      <stop offset="10%" stop-color="#fff" />
+      <stop offset="90%" stop-color="#fff" />
+      <stop offset="100%" stop-color="#000" />
+    </linearGradient>
+    <linearGradient id="dFadeY" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" />
+      <stop offset="14%" stop-color="#fff" />
+      <stop offset="84%" stop-color="#fff" />
+      <stop offset="100%" stop-color="#000" />
+    </linearGradient>
+    <mask id="dEdgeFeather">
+      <rect width="880" height="420" fill="url(#dFadeX)" />
+      <rect width="880" height="420" fill="url(#dFadeY)" style="mix-blend-mode: multiply;" />
+    </mask>
+
+    <linearGradient id="dSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d1117" />
+      <stop offset="30%" stop-color="#1c4373" />
+      <stop offset="72%" stop-color="#3b75a8" />
+      <stop offset="100%" stop-color="#7ab0d9" />
+    </linearGradient>
+    <linearGradient id="dWater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b4369" stop-opacity="0.12" />
+      <stop offset="40%" stop-color="#102136" stop-opacity="0.62" />
+      <stop offset="82%" stop-color="#0d1117" stop-opacity="0.94" />
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="1" />
+    </linearGradient>
+    <radialGradient id="dOrbGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe9a8" stop-opacity="0.75" />
+      <stop offset="48%" stop-color="#ffe9a8" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#ffe9a8" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="dHorizon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cfe8fa" stop-opacity="0" />
+      <stop offset="50%" stop-color="#cfe8fa" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#cfe8fa" stop-opacity="0" />
+    </linearGradient>
+
+    <filter id="dRipple" x="-12%" y="-10%" width="124%" height="120%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.05 0.25" result="soft" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.011 0.21" numOctaves="3" seed="17" result="wave">
+        <animate attributeName="baseFrequency" dur="16s" values="0.009 0.18;0.014 0.25;0.009 0.18" repeatCount="indefinite" />
+      </feTurbulence>
+      <feDisplacementMap in="soft" in2="wave" scale="13" xChannelSelector="R" yChannelSelector="G">
+        <animate attributeName="scale" dur="10s" values="13;21;13" repeatCount="indefinite" />
+      </feDisplacementMap>
+    </filter>
+    <filter id="dSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="0.52" /></filter>
+
+    <clipPath id="dSkyClip"><rect x="0" y="0" width="880" height="206" /></clipPath>
+    <clipPath id="dWaterClip"><rect x="0" y="206" width="880" height="214" /></clipPath>
+    <clipPath id="dPeekAbove"><rect x="-24" y="-30" width="48" height="30" /></clipPath>
+
+    <g id="dPaddedSky">
+      <rect x="-24" y="-24" width="928" height="254" fill="url(#dSky)" />
+      <circle cx="595" cy="96" r="96" fill="url(#dOrbGlow)">
+        <animate attributeName="r" dur="9s" values="86;106;86" repeatCount="indefinite" />
+      </circle>
+      <circle cx="595" cy="96" r="15" fill="#fffbe6" opacity="0.95" />
+      <g opacity="0.00">
+        <circle cx="155" cy="54" r="1.1" fill="#fff"><animate attributeName="opacity" dur="4.2s" values="0.25;0.95;0.25" repeatCount="indefinite" /></circle>
+        <circle cx="315" cy="72" r="0.9" fill="#e0f2fe"><animate attributeName="opacity" dur="5.1s" values="0.2;0.85;0.2" repeatCount="indefinite" /></circle>
+        <circle cx="715" cy="58" r="1.1" fill="#fef08a"><animate attributeName="opacity" dur="4.6s" values="0.25;0.9;0.25" repeatCount="indefinite" /></circle>
+      </g>
+    </g>
+  </defs>
+
+  <g mask="url(#dEdgeFeather)">
+    <rect width="880" height="420" fill="#0d1117" />
+    <g clip-path="url(#dSkyClip)">
+      <use href="#dPaddedSky" />
+      
+    </g>
+    <g clip-path="url(#dWaterClip)">
+      <g transform="translate(0, 412) scale(1, -1)" filter="url(#dRipple)">
+        <use href="#dPaddedSky" />
+      </g>
+      <rect x="0" y="206" width="880" height="214" fill="url(#dWater)" />
+      
+    </g>
+    <rect x="0" y="188" width="880" height="36" fill="url(#dHorizon)">
+      <animate attributeName="opacity" dur="9s" values="0.65;1;0.65" repeatCount="indefinite" />
+    </rect>
+    <g transform="translate(305, 270)">
+      <ellipse cx="0" cy="0.5" rx="12" ry="2" fill="none" stroke="#9fc5ed" stroke-width="0.58">
+        <animate attributeName="rx" dur="7.5s" values="8;22" repeatCount="indefinite" />
+        <animate attributeName="ry" dur="7.5s" values="1.4;3.2" repeatCount="indefinite" />
+        <animate attributeName="opacity" dur="7.5s" values="0.28;0" repeatCount="indefinite" />
+      </ellipse>
+      <g>
+        <animateTransform attributeName="transform" type="translate" dur="8.2s" values="0,0.6; 0,-1.5; 0,0.6" repeatCount="indefinite" />
+        <g clip-path="url(#dPeekAbove)" opacity="0.82" filter="url(#dSoft)">
+          <g transform="rotate(24)">
+            <rect x="-2" y="-17" width="4" height="4.8" rx="0.8" fill="#594c42" />
+            <path d="M-2.4,-13 L-2,-5.8 C-2,-2.6 -6,-0.8 -6.2,4 L6.2,4 C6,-0.8 2,-2.6 2,-5.8 L2.4,-13 Z" fill="#13324d" opacity="0.82" />
+            <path d="M1.5,-12 L1.5,-5.5 C1.5,-2.4 4.8,-0.4 4.9,3.2" fill="none" stroke="#d9f0ff" stroke-width="0.9" opacity="0.72" />
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

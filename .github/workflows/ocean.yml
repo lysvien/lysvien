@@ -2,7 +2,6 @@ name: Drift Ocean
 
 on:
   schedule:
-    # 每 2 小时自动刷新海面时段、真实月相与自然天气演替
     - cron: '15 */2 * * *'
   issues:
     types: [opened]
@@ -70,9 +69,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/ocean.svg BOTTLE.md ocean.json
+          git add assets/ocean-light.svg assets/ocean-dark.svg BOTTLE.md ocean.json
           if ! git diff --cached --quiet; then
-            git commit -m "ocean: update surface"
+            git commit -m "ocean: update dual-theme surface"
             git push
           fi
 
@@ -82,7 +81,6 @@ jobs:
         with:
           script: |
             const issue = context.payload.issue;
-            // First wipe content in case deletion is restricted
             try {
               await github.rest.issues.update({
                 owner: context.repo.owner,
@@ -93,9 +91,8 @@ jobs:
                 state: 'closed'
               });
             } catch (e) {
-              core.warning('Failed to wipe issue before deletion: ' + e.message);
+              core.warning('Failed to wipe issue: ' + e.message);
             }
-            // Permanently delete the issue via GraphQL so Closed Issues stays empty
             try {
               await github.graphql(`
                 mutation($id: ID!) {
@@ -105,5 +102,5 @@ jobs:
                 }
               `, { id: issue.node_id });
             } catch (e) {
-              core.warning('deleteIssue not permitted with default token; issue was wiped and closed instead: ' + e.message);
+              core.warning('deleteIssue fallback (wiped & closed): ' + e.message);
             }
