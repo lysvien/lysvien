@@ -19,34 +19,34 @@
 
     <linearGradient id="dSky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#0d1117" />
-      <stop offset="30%" stop-color="#234a73" />
-      <stop offset="72%" stop-color="#4f81ab" />
-      <stop offset="100%" stop-color="#92b8d1" />
+      <stop offset="30%" stop-color="#0d1b33" />
+      <stop offset="72%" stop-color="#152d52" />
+      <stop offset="100%" stop-color="#20436e" />
     </linearGradient>
     <linearGradient id="dWater" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#224663" stop-opacity="0.12" />
-      <stop offset="40%" stop-color="#122233" stop-opacity="0.62" />
+      <stop offset="0%" stop-color="#0e2240" stop-opacity="0.12" />
+      <stop offset="40%" stop-color="#0b182b" stop-opacity="0.62" />
       <stop offset="82%" stop-color="#0d1117" stop-opacity="0.94" />
       <stop offset="100%" stop-color="#0d1117" stop-opacity="1" />
     </linearGradient>
     <radialGradient id="dOrbGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fff0c4" stop-opacity="0.75" />
-      <stop offset="48%" stop-color="#fff0c4" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#fff0c4" stop-opacity="0" />
+      <stop offset="0%" stop-color="#8ab8ff" stop-opacity="0.39" />
+      <stop offset="48%" stop-color="#8ab8ff" stop-opacity="0.11" />
+      <stop offset="100%" stop-color="#8ab8ff" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="dHorizon" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ddebf5" stop-opacity="0" />
-      <stop offset="50%" stop-color="#ddebf5" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#ddebf5" stop-opacity="0" />
+      <stop offset="0%" stop-color="#7db4f0" stop-opacity="0" />
+      <stop offset="50%" stop-color="#7db4f0" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#7db4f0" stop-opacity="0" />
     </linearGradient>
 
     <filter id="dRipple" x="-12%" y="-10%" width="124%" height="120%">
       <feGaussianBlur in="SourceGraphic" stdDeviation="1.05 0.25" result="soft" />
       <feTurbulence type="fractalNoise" baseFrequency="0.011 0.21" numOctaves="3" seed="17" result="wave">
-        <animate attributeName="baseFrequency" dur="16s" values="0.009 0.18;0.014 0.25;0.009 0.18" repeatCount="indefinite" />
+        <animate attributeName="baseFrequency" dur="12s" values="0.009 0.18;0.014 0.25;0.009 0.18" repeatCount="indefinite" />
       </feTurbulence>
-      <feDisplacementMap in="soft" in2="wave" scale="13" xChannelSelector="R" yChannelSelector="G">
-        <animate attributeName="scale" dur="10s" values="13;21;13" repeatCount="indefinite" />
+      <feDisplacementMap in="soft" in2="wave" scale="16" xChannelSelector="R" yChannelSelector="G">
+        <animate attributeName="scale" dur="10s" values="16;25;16" repeatCount="indefinite" />
       </feDisplacementMap>
     </filter>
     <filter id="dSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="0.52" /></filter>
@@ -57,10 +57,17 @@
 
     <g id="dPaddedSky">
       <rect x="-24" y="-24" width="928" height="254" fill="url(#dSky)" />
-      <circle cx="560" cy="86" r="96" fill="url(#dOrbGlow)">
+      <circle cx="585" cy="108" r="96" fill="url(#dOrbGlow)">
         <animate attributeName="r" dur="9s" values="86;106;86" repeatCount="indefinite" />
       </circle>
-      <circle cx="560" cy="86" r="15" fill="#fffdf2" opacity="0.95" />
+      
+      <g opacity="0.35">
+        <mask id="dLunarMask">
+          <rect x="561" y="84" width="48" height="48" fill="#ffffff" />
+          <circle cx="589.4" cy="108" r="18.4" fill="#000000" />
+        </mask>
+        <circle cx="585" cy="108" r="18" fill="#f6f3dc" mask="url(#dLunarMask)" />
+      </g>
       <g opacity="0.00">
         <circle cx="155" cy="54" r="1.1" fill="#fff"><animate attributeName="opacity" dur="4.2s" values="0.25;0.95;0.25" repeatCount="indefinite" /></circle>
         <circle cx="315" cy="72" r="0.9" fill="#e0f2fe"><animate attributeName="opacity" dur="5.1s" values="0.2;0.85;0.2" repeatCount="indefinite" /></circle>
@@ -73,14 +80,14 @@
     <rect width="880" height="420" fill="#0d1117" />
     <g clip-path="url(#dSkyClip)">
       <use href="#dPaddedSky" />
-      
+      <g opacity="0.85"><line x1="70" y1="-30" x2="60" y2="-4" stroke="#9fc5ed" stroke-width="0.65" opacity="0.24"><animateTransform attributeName="transform" type="translate" dur="1.60s" begin="0.00s" values="0,0; -44,260" repeatCount="indefinite" /></line><line x1="116" y1="-48" x2="106" y2="-22" stroke="#9fc5ed" stroke-width="0.65" opacity="0.24"><animateTransform attributeName="transform" type="translate" dur="1.82s" begin="0.37s" values="0,0; -44,260" repeatCount="indefinite" /></line><line x1="162" y1="-66" x2="152" y2="-40" stroke="#9fc5ed" stroke-width="0.65" opacity="0.24"><animateTransform attributeName="transform" type="translate" dur="2.04s" begin="0.74s" values="0,0; -44,260" repeatCount="indefinite" /></line><line x1="208" y1="-84" x2="198" y2="-58" stroke="#9fc5ed" stroke-width="0.65" opacity="0.24"><animateTransform attributeName="transform" type="translate" dur="2.26s" begin="1.11s" values="0,0; -44,260" repeatCount="indefinite" /></line><line x1="254" y1="-30" x2="244" y2="-4" stroke="#9fc5ed" stroke-width="0.65" opacity="0.24"><animateTransform attributeName="transform" type="translate" dur="2.48s" begin="1.48s" values="0,0; -44,260" repeatCount="indefinite" /></line><line x1="300" y1="-48" x2="290" y2="-22" stroke="#9fc5ed" stroke-width="0.65" opacity="0.24"><animateTransform attributeName="transform" type="translate" dur="1.60s" begin="0.05s" values="0,0; -44,260" repeatCount="indefinite" /></line><line x1="346" y1="-66" x2="336" y2="-40" stroke="#9fc5ed" stroke-width="0.65" opacity="0.24"><animateTransform attributeName="transform" type="translate" dur="1.82s" begin="0.42s" values="0,0; -44,260" repeatCount="indefinite" /></line><line x1="392" y1="-84" x2="382" y2="-58" stroke="#9fc5ed" stroke-width="0.65" opacity="0.24"><animateTransform attributeName="transform" type="translate" dur="2.04s" begin="0.79s" values="0,0; -44,260" repeatCount="indefinite" /></line><line x1="438" y1="-30" x2="428" y2="-4" stroke="#9fc5ed" stroke-width="0.65" opacity="0.24"><animateTransform attributeName="transform" type="translate" dur="2.26s" begin="1.16s" values="0,0; -44,260" repeatCount="indefinite" /></line><line x1="484" y1="-48" x2="474" y2="-22" stroke="#9fc5ed" stroke-width="0.65" opacity="0.24"><animateTransform attributeName="transform" type="translate" dur="2.48s" begin="1.53s" values="0,0; -44,260" repeatCount="indefinite" /></line><line x1="530" y1="-66" x2="520" y2="-40" stroke="#9fc5ed" stroke-width="0.65" opacity="0.24"><animateTransform attributeName="transform" type="translate" dur="1.60s" begin="0.10s" values="0,0; -44,260" repeatCount="indefinite" /></line><line x1="576" y1="-84" x2="566" y2="-58" stroke="#9fc5ed" stroke-width="0.65" opacity="0.24"><animateTransform attributeName="transform" type="translate" dur="1.82s" begin="0.47s" values="0,0; -44,260" repeatCount="indefinite" /></line><line x1="622" y1="-30" x2="612" y2="-4" stroke="#9fc5ed" stroke-width="0.65" opacity="0.24"><animateTransform attributeName="transform" type="translate" dur="2.04s" begin="0.84s" values="0,0; -44,260" repeatCount="indefinite" /></line><line x1="668" y1="-48" x2="658" y2="-22" stroke="#9fc5ed" stroke-width="0.65" opacity="0.24"><animateTransform attributeName="transform" type="translate" dur="2.26s" begin="1.21s" values="0,0; -44,260" repeatCount="indefinite" /></line><line x1="714" y1="-66" x2="704" y2="-40" stroke="#9fc5ed" stroke-width="0.65" opacity="0.24"><animateTransform attributeName="transform" type="translate" dur="2.48s" begin="1.58s" values="0,0; -44,260" repeatCount="indefinite" /></line><line x1="760" y1="-84" x2="750" y2="-58" stroke="#9fc5ed" stroke-width="0.65" opacity="0.24"><animateTransform attributeName="transform" type="translate" dur="1.60s" begin="0.15s" values="0,0; -44,260" repeatCount="indefinite" /></line><line x1="806" y1="-30" x2="796" y2="-4" stroke="#9fc5ed" stroke-width="0.65" opacity="0.24"><animateTransform attributeName="transform" type="translate" dur="1.82s" begin="0.52s" values="0,0; -44,260" repeatCount="indefinite" /></line></g>
     </g>
     <g clip-path="url(#dWaterClip)">
       <g transform="translate(0, 412) scale(1, -1)" filter="url(#dRipple)">
         <use href="#dPaddedSky" />
       </g>
       <rect x="0" y="206" width="880" height="214" fill="url(#dWater)" />
-      
+      <g><ellipse cx="200" cy="260" rx="4" ry="1.1" fill="none" stroke="#9fc5ed" stroke-width="0.55"><animate attributeName="rx" dur="3.2s" begin="0.0s" values="2;18" repeatCount="indefinite" /><animate attributeName="ry" dur="3.2s" begin="0.0s" values="0.6;3.2" repeatCount="indefinite" /><animate attributeName="opacity" dur="3.2s" begin="0.0s" values="0.28;0" repeatCount="indefinite" /></ellipse><ellipse cx="410" cy="295" rx="4" ry="1.1" fill="none" stroke="#9fc5ed" stroke-width="0.55"><animate attributeName="rx" dur="3.9s" begin="0.9s" values="2;18" repeatCount="indefinite" /><animate attributeName="ry" dur="3.9s" begin="0.9s" values="0.6;3.2" repeatCount="indefinite" /><animate attributeName="opacity" dur="3.9s" begin="0.9s" values="0.28;0" repeatCount="indefinite" /></ellipse><ellipse cx="535" cy="252" rx="4" ry="1.1" fill="none" stroke="#9fc5ed" stroke-width="0.55"><animate attributeName="rx" dur="4.6s" begin="1.8s" values="2;18" repeatCount="indefinite" /><animate attributeName="ry" dur="4.6s" begin="1.8s" values="0.6;3.2" repeatCount="indefinite" /><animate attributeName="opacity" dur="4.6s" begin="1.8s" values="0.28;0" repeatCount="indefinite" /></ellipse><ellipse cx="675" cy="305" rx="4" ry="1.1" fill="none" stroke="#9fc5ed" stroke-width="0.55"><animate attributeName="rx" dur="3.2s" begin="2.7s" values="2;18" repeatCount="indefinite" /><animate attributeName="ry" dur="3.2s" begin="2.7s" values="0.6;3.2" repeatCount="indefinite" /><animate attributeName="opacity" dur="3.2s" begin="2.7s" values="0.28;0" repeatCount="indefinite" /></ellipse></g>
     </g>
     <rect x="0" y="188" width="880" height="36" fill="url(#dHorizon)">
       <animate attributeName="opacity" dur="9s" values="0.65;1;0.65" repeatCount="indefinite" />
@@ -95,9 +102,9 @@
         <animateTransform attributeName="transform" type="translate" dur="8.2s" values="0,0.6; 0,-1.5; 0,0.6" repeatCount="indefinite" />
         <g clip-path="url(#dPeekAbove)" opacity="0.82" filter="url(#dSoft)">
           <g transform="rotate(24)">
-            <rect x="-2" y="-17" width="4" height="4.8" rx="0.8" fill="#615449" />
-            <path d="M-2.4,-13 L-2,-5.8 C-2,-2.6 -6,-0.8 -6.2,4 L6.2,4 C6,-0.8 2,-2.6 2,-5.8 L2.4,-13 Z" fill="#19364d" opacity="0.82" />
-            <path d="M1.5,-12 L1.5,-5.5 C1.5,-2.4 4.8,-0.4 4.9,3.2" fill="none" stroke="#e6f2fa" stroke-width="0.9" opacity="0.72" />
+            <rect x="-2" y="-17" width="4" height="4.8" rx="0.8" fill="#4f4645" />
+            <path d="M-2.4,-13 L-2,-5.8 C-2,-2.6 -6,-0.8 -6.2,4 L6.2,4 C6,-0.8 2,-2.6 2,-5.8 L2.4,-13 Z" fill="#0f2540" opacity="0.82" />
+            <path d="M1.5,-12 L1.5,-5.5 C1.5,-2.4 4.8,-0.4 4.9,3.2" fill="none" stroke="#9fc5ed" stroke-width="0.9" opacity="0.72" />
           </g>
         </g>
       </g>
