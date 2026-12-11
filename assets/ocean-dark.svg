@@ -19,25 +19,25 @@
 
     <linearGradient id="dSky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#0d1117" />
-      <stop offset="30%" stop-color="#36203d" />
-      <stop offset="72%" stop-color="#823c4e" />
-      <stop offset="100%" stop-color="#d1805a" />
+      <stop offset="30%" stop-color="#234a73" />
+      <stop offset="72%" stop-color="#4f81ab" />
+      <stop offset="100%" stop-color="#92b8d1" />
     </linearGradient>
     <linearGradient id="dWater" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#261b36" stop-opacity="0.12" />
-      <stop offset="40%" stop-color="#130f21" stop-opacity="0.62" />
+      <stop offset="0%" stop-color="#224663" stop-opacity="0.12" />
+      <stop offset="40%" stop-color="#122233" stop-opacity="0.62" />
       <stop offset="82%" stop-color="#0d1117" stop-opacity="0.94" />
       <stop offset="100%" stop-color="#0d1117" stop-opacity="1" />
     </linearGradient>
     <radialGradient id="dOrbGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ff8a63" stop-opacity="0.34" />
-      <stop offset="48%" stop-color="#ff8a63" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="#ff8a63" stop-opacity="0" />
+      <stop offset="0%" stop-color="#fff0c4" stop-opacity="0.34" />
+      <stop offset="48%" stop-color="#fff0c4" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#fff0c4" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="dHorizon" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffb98a" stop-opacity="0" />
-      <stop offset="50%" stop-color="#ffb98a" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#ffb98a" stop-opacity="0" />
+      <stop offset="0%" stop-color="#ddebf5" stop-opacity="0" />
+      <stop offset="50%" stop-color="#ddebf5" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#ddebf5" stop-opacity="0" />
     </linearGradient>
 
     <filter id="dRipple" x="-12%" y="-10%" width="124%" height="120%">
@@ -57,10 +57,10 @@
 
     <g id="dPaddedSky">
       <rect x="-24" y="-24" width="928" height="254" fill="url(#dSky)" />
-      <circle cx="575" cy="162" r="96" fill="url(#dOrbGlow)">
+      <circle cx="560" cy="86" r="96" fill="url(#dOrbGlow)">
         <animate attributeName="r" dur="9s" values="86;106;86" repeatCount="indefinite" />
       </circle>
-      <circle cx="575" cy="162" r="18" fill="#ffe7ad" opacity="0.22" />
+      <circle cx="560" cy="86" r="15" fill="#fffdf2" opacity="0.22" />
       <g opacity="0.00">
         <circle cx="155" cy="54" r="1.1" fill="#fff"><animate attributeName="opacity" dur="4.2s" values="0.25;0.95;0.25" repeatCount="indefinite" /></circle>
         <circle cx="315" cy="72" r="0.9" fill="#e0f2fe"><animate attributeName="opacity" dur="5.1s" values="0.2;0.85;0.2" repeatCount="indefinite" /></circle>
@@ -73,7 +73,7 @@
     <rect width="880" height="420" fill="#0d1117" />
     <g clip-path="url(#dSkyClip)">
       <use href="#dPaddedSky" />
-      <rect x="0" y="0" width="880" height="206" fill="#823c4e" opacity="0.28" />
+      <rect x="0" y="0" width="880" height="206" fill="#4f81ab" opacity="0.28" />
     </g>
     <g clip-path="url(#dWaterClip)">
       <g transform="translate(0, 412) scale(1, -1)" filter="url(#dRipple)">
@@ -95,9 +95,9 @@
         <animateTransform attributeName="transform" type="translate" dur="8.2s" values="0,0.6; 0,-1.5; 0,0.6" repeatCount="indefinite" />
         <g clip-path="url(#dPeekAbove)" opacity="0.82" filter="url(#dSoft)">
           <g transform="rotate(24)">
-            <rect x="-2" y="-17" width="4" height="4.8" rx="0.8" fill="#593d3b" />
-            <path d="M-2.4,-13 L-2,-5.8 C-2,-2.6 -6,-0.8 -6.2,4 L6.2,4 C6,-0.8 2,-2.6 2,-5.8 L2.4,-13 Z" fill="#1e1429" opacity="0.82" />
-            <path d="M1.5,-12 L1.5,-5.5 C1.5,-2.4 4.8,-0.4 4.9,3.2" fill="none" stroke="#f0baa0" stroke-width="0.9" opacity="0.72" />
+            <rect x="-2" y="-17" width="4" height="4.8" rx="0.8" fill="#615449" />
+            <path d="M-2.4,-13 L-2,-5.8 C-2,-2.6 -6,-0.8 -6.2,4 L6.2,4 C6,-0.8 2,-2.6 2,-5.8 L2.4,-13 Z" fill="#19364d" opacity="0.82" />
+            <path d="M1.5,-12 L1.5,-5.5 C1.5,-2.4 4.8,-0.4 4.9,3.2" fill="none" stroke="#e6f2fa" stroke-width="0.9" opacity="0.72" />
           </g>
         </g>
       </g>
