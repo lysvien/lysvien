@@ -64,7 +64,7 @@
       <g opacity="0.58">
         <mask id="lLunarMask">
           <rect x="562" y="85" width="46" height="46" fill="#ffffff" />
-          <circle cx="615.9" cy="108" r="17.3" fill="#000000" />
+          <circle cx="615.3" cy="108" r="17.3" fill="#000000" />
         </mask>
         <circle cx="585" cy="108" r="17" fill="#fcf8e3" mask="url(#lLunarMask)" />
       </g>
