@@ -30,8 +30,8 @@
       <stop offset="100%" stop-color="#0a172b" stop-opacity="1" />
     </linearGradient>
     <radialGradient id="lOrbGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#94beff" stop-opacity="0.34" />
-      <stop offset="48%" stop-color="#94beff" stop-opacity="0.10" />
+      <stop offset="0%" stop-color="#94beff" stop-opacity="0.75" />
+      <stop offset="48%" stop-color="#94beff" stop-opacity="0.22" />
       <stop offset="100%" stop-color="#94beff" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="lHorizon" x1="0" y1="0" x2="0" y2="1">
@@ -61,14 +61,14 @@
         <animate attributeName="r" dur="9s" values="86;106;86" repeatCount="indefinite" />
       </circle>
       
-      <g opacity="0.22">
+      <g opacity="0.95">
         <mask id="lLunarMask">
           <rect x="562" y="85" width="46" height="46" fill="#ffffff" />
-          <circle cx="613.6" cy="108" r="17.3" fill="#000000" />
+          <circle cx="613.1" cy="108" r="17.3" fill="#000000" />
         </mask>
         <circle cx="585" cy="108" r="17" fill="#fcf8e3" mask="url(#lLunarMask)" />
       </g>
-      <g opacity="0.00">
+      <g opacity="0.55">
         <circle cx="155" cy="54" r="1.1" fill="#fff"><animate attributeName="opacity" dur="4.2s" values="0.25;0.95;0.25" repeatCount="indefinite" /></circle>
         <circle cx="315" cy="72" r="0.9" fill="#e0f2fe"><animate attributeName="opacity" dur="5.1s" values="0.2;0.85;0.2" repeatCount="indefinite" /></circle>
         <circle cx="715" cy="58" r="1.1" fill="#fef08a"><animate attributeName="opacity" dur="4.6s" values="0.25;0.9;0.25" repeatCount="indefinite" /></circle>
@@ -80,7 +80,7 @@
     <rect width="880" height="420" fill="#ffffff" />
     <g clip-path="url(#lSkyClip)">
       <use href="#lPaddedSky" />
-      <rect x="0" y="0" width="880" height="206" fill="#284c80" opacity="0.28" />
+      
     </g>
     <g clip-path="url(#lWaterClip)">
       <g transform="translate(0, 412) scale(1, -1)" filter="url(#lRipple)">
